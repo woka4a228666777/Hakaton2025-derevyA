@@ -21,11 +21,27 @@ const Index = () => {
     }
   }, [location.hash]);
 
+  const scrollToAnchor = (anchorId: string) => {
+    const element = document.getElementById(anchorId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+    const handlePlantForestClick = () => {
+    if (location.pathname === '/') {
+      // Если мы на главной странице, просто скроллим к якорю
+      scrollToAnchor('participation');
+    } else {
+      // Если мы на другой странице, переходим на главную с якорем
+      window.location.href = '/#participation';
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
       
-      <main className="flex-grow">
+      <main className="flex-grow ">
         {/* Hero Section */}
         <section 
           className="relative h-[600px] flex items-center justify-center text-center"
@@ -43,8 +59,8 @@ const Index = () => {
               Лес, в который можно вернуться
             </p>
             <div className="flex flex-wrap gap-4 justify-center">
-              <Button size="lg" asChild>
-                <a href="#participation">Выбрать город и посадку</a>
+              <Button size="lg" onClick={handlePlantForestClick}>
+                Выбрать город и посадку
               </Button>
               <Button size="lg" variant="secondary" asChild>
                 <Link to="/corporate">Для компаний</Link>
@@ -65,7 +81,7 @@ const Index = () => {
             
             <div className="grid md:grid-cols-3 gap-8">
               {/* Program 1 */}
-              <Card className="overflow-hidden">
+              <Card className="overflow-hidden flex flex-col">
                 <div 
                   className="h-64 bg-cover bg-center"
                   style={{ backgroundImage: `url(${fatherSonImage})` }}
@@ -80,24 +96,24 @@ const Index = () => {
                   <p className="text-muted-foreground">
                     Раз в год мы проводим ритуал посвящения в мужчины. Отец и сын выходят на землю, берут лопаты и сажают дерево.
                   </p>
-                  <div className="flex items-center justify-between pt-4">
+                </CardContent>
+                  <div className="flex items-center justify-between pt-4 px-6 pb-6 mt-auto">
                     <span className="text-lg font-semibold">5 000 ₽</span>
                     <Button asChild>
                       <a href="#participation">Записаться</a>
                     </Button>
                   </div>
-                </CardContent>
               </Card>
 
               {/* Program 2 */}
-              <Card className="overflow-hidden">
+              <Card className="overflow-hidden flex flex-col">
                 <div 
                   className="h-64 bg-cover bg-center"
                   style={{ backgroundImage: `url(${weddingImage})` }}
                 />
-                <CardHeader>
-                  <CardTitle>Свадебное дерево</CardTitle>
-                </CardHeader>
+                  <CardHeader>
+                    <CardTitle>Свадебное дерево</CardTitle>
+                  </CardHeader>
                 <CardContent className="space-y-4">
                   <p className="text-muted-foreground">
                     Свадьба заканчивается, фото блекнут, торт съеден. Но если в день росписи вы сажаете своё дерево — память становится живой.
@@ -105,17 +121,17 @@ const Index = () => {
                   <p className="text-muted-foreground">
                     Оно растёт вместе с вами, переживая ветра и морозы. Как и семья: главное — не бросать.
                   </p>
-                  <div className="flex items-center justify-between pt-4">
+                </CardContent>
+                  <div className="flex items-center justify-between pt-4 px-6 pb-6 mt-auto">
                     <span className="text-lg font-semibold">5 000 ₽</span>
                     <Button asChild>
                       <a href="#participation">Посадить</a>
                     </Button>
                   </div>
-                </CardContent>
               </Card>
 
               {/* Program 3 */}
-              <Card className="overflow-hidden">
+              <Card className="overflow-hidden flex flex-col">
                 <div 
                   className="h-64 bg-cover bg-center"
                   style={{ backgroundImage: `url(${memorialImage})` }}
@@ -130,13 +146,13 @@ const Index = () => {
                   <p className="text-muted-foreground">
                     Мы создаём живой мемориал — место, где дети и мамы сажают деревья в честь своих защитников. У каждого дерева — имя.
                   </p>
-                  <div className="flex items-center justify-between pt-4">
+                </CardContent>
+                  <div className="flex items-center justify-between pt-4 mt-auto px-6 pb-6">
                     <span className="text-lg font-semibold">Бесплатно</span>
                     <Button asChild variant="secondary">
                       <Link to="/memorial-grove">Подробнее</Link>
                     </Button>
                   </div>
-                </CardContent>
               </Card>
             </div>
           </div>

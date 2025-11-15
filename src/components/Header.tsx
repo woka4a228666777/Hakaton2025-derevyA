@@ -1,9 +1,27 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, TreePine } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const Header = () => {
+  const location = useLocation();
+  const scrollToAnchor = (anchorId: string) => {
+    const element = document.getElementById(anchorId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
+  
+  const handlePlantForestClick = () => {
+    if (location.pathname === '/') {
+      // Если мы на главной странице, просто скроллим к якорю
+      scrollToAnchor('participation');
+    } else {
+      // Если мы на другой странице, переходим на главную с якорем
+      window.location.href = '/#participation';
+    }
+  };
+  
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   const navigation = [
@@ -34,8 +52,8 @@ const Header = () => {
                 {item.name}
               </Link>
             ))}
-            <Button size="sm" asChild>
-              <Link to="/#participation">Посадить лес</Link>
+            <Button size="sm" onClick={handlePlantForestClick}>
+              Посадить лес
             </Button>
           </div>
 
@@ -66,10 +84,11 @@ const Header = () => {
                 {item.name}
               </Link>
             ))}
-            <Button size="sm" asChild>
-              <Link to="/#participation" onClick={() => setIsMenuOpen(false)}>
-                Посадить лес
-              </Link>
+            <Button size="sm" onClick={() => {
+              handlePlantForestClick();
+              setIsMenuOpen(false);
+            }}>
+              Посадить лес
             </Button>
           </div>
         )}

@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { toast } from "sonner";
+import { sendToTelegram } from "@/lib/telegram";
 
 const ParticipationForm = () => {
   const [city, setCity] = useState("");
@@ -41,7 +42,7 @@ const ParticipationForm = () => {
     return selectedFormat ? selectedFormat.price * quantity : 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
     if (!city || !format || !name || !email || !phone) {
@@ -49,7 +50,26 @@ const ParticipationForm = () => {
       return;
     }
 
-    toast.success("Заявка отправлена! Мы свяжемся с вами в ближайшее время.");
+    const total = calculateTotal();
+    const formatLabel = formats.find(f => f.value === format)?.label || format;
+
+    // Send to Telegram
+    const telegramSuccess = await sendToTelegram({
+      city,
+      format: formatLabel,
+      quantity,
+      name,
+      email,
+      phone,
+      total
+    });
+
+    if (telegramSuccess) {
+      toast.success("Заявка отправлена! Мы свяжемся с вами в ближайшее время.");
+    } else {
+      toast.error("Ошибка при отправке заявки. Пожалуйста, попробуйте позже.");
+      return;
+    }
     
     // Reset form
     setCity("");
